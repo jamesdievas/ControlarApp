@@ -220,7 +220,7 @@
   {
     "ContainingType": "controlarapp.Controllers.RelatorioController",
     "Method": "TotaisPorCategoria",
-    "RelativePath": "api/Relatorio/totais-categorias",
+    "RelativePath": "api/relatorio/totais-categorias",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -230,7 +230,7 @@
   {
     "ContainingType": "controlarapp.Controllers.RelatorioController",
     "Method": "TotaisPorPessoa",
-    "RelativePath": "api/Relatorio/totais-pessoas",
+    "RelativePath": "api/relatorio/totais-pessoas",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

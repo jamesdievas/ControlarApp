@@ -375,7 +375,7 @@
         }
       }
     },
-    "/api/Relatorio/totais-pessoas": {
+    "/api/relatorio/totais-pessoas": {
       "get": {
         "tags": [
           "Relatorio"
@@ -387,7 +387,7 @@
         }
       }
     },
-    "/api/Relatorio/totais-categorias": {
+    "/api/relatorio/totais-categorias": {
       "get": {
         "tags": [
           "Relatorio"
@@ -562,13 +562,6 @@
           "finalidade": {
             "type": "string",
             "nullable": true
-          },
-          "transacoes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Transacao"
-            },
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -587,13 +580,6 @@
           "idade": {
             "type": "integer",
             "format": "int32"
-          },
-          "transacoes": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Transacao"
-            },
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -621,15 +607,9 @@
             "type": "integer",
             "format": "int32"
           },
-          "categoria": {
-            "$ref": "#/components/schemas/Categoria"
-          },
           "pessoaId": {
             "type": "integer",
             "format": "int32"
-          },
-          "pessoa": {
-            "$ref": "#/components/schemas/Pessoa"
           }
         },
         "additionalProperties": false

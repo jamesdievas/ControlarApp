@@ -7,7 +7,7 @@ namespace controlarapp.Controllers
 {
 
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/relatorio")]
     public class RelatorioController : ControllerBase
     {
         private readonly AppDbContext _context;
