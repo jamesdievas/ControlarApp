@@ -38,6 +38,42 @@ Controle seus gastos residenciais em um só lugar
 	5- Consulta de totais por categoria
 		Deverá listar todas as categorias cadastradas, exibindo o total de receitas, despesas e o saldo (receita – despesa) de cada uma.
 		Ao final da listagem anterior, deverá exibir o total geral de todas as categorias incluindo o total de receitas, total de despesas e o saldo líquido. 
+	- Nesse repositório eu salvei o Back ( Pasta controlarapp -> ASP.NET Core Web API) e o Front (pasta Frot->React + TypeScript  )
+
+## Descrição do pedido
+	1- Cadastro de Pessoas
+	    deve implementar o cadastro com o GRUD completo: Create, edit/UPdate, delete and List
+	    no caso de delete de pessoa, todas as transações dessa pessoa deverão ser apagadas.
+	    o Cadastro da pessoa deverá conter:
+	    - Identificador ( deve ser um valor único gerado automaticamente);
+	    - Nome ( texto com tamanho máximo de 200);
+	    - idade
+	
+	2- Cadastro de Categorias
+	    deve implementar o cadastro com o GRUD completo: Create, edit/UPdate, delete and List 
+	    O cadastro da categoria deverá conter:
+	    - Identificador ( deve ser um valor único gerado automaticamente)
+	    - Descrição ( texto com tamanho máximo de 400);
+	    - Finalidade ( despesa/receita/ambos)
+	
+	3- Cadastro de transações
+	    deve implementar o cadastro com o GRUD completo: Create and List
+	    Caso o usuário informe um menor de idade (menor de 18), apenas despesas deverão ser aceitas.
+	    O cadastro de transação deverá conter:
+	    - Identificador (deve ser um valor único gerado automaticamente);
+	    - Descrição (texto com tamanho máximo de 400);
+	    - Valor (número positivo);
+	    - Tipo (despesa/receita);
+	    - Categoria: restringir a utilização de categorias conforme o valor definido no campo finalidade. Ex.: se o tipo da transação é despesa, não poderá utilizar uma categoria que tenha a finalidade receita.
+	    - Pessoa (identificador da pessoa do cadastro anterior);
+	
+	4- Consulta de totais por pessoa:
+	    Deverá listar todas as pessoas cadastradas, exibindo o total de receitas, despesas e o saldo (receita – despesa) de cada uma.
+	    Ao final da listagem anterior, deverá exibir o total geral de todas as pessoas incluindo o total de receitas, total de despesas e o saldo líquido. 
+	
+	5- Consulta de totais por categoria
+	    Deverá listar todas as categorias cadastradas, exibindo o total de receitas, despesas e o saldo (receita – despesa) de cada uma.
+	    Ao final da listagem anterior, deverá exibir o total geral de todas as categorias incluindo o total de receitas, total de despesas e o saldo líquido. 
 
 ## Comentarios sobre a estrutura que usei.
 
@@ -82,7 +118,7 @@ Controle seus gastos residenciais em um só lugar
 	
 	++### Pensar em uma forma de lançar a parte do front junto com o inicio da API ( no controller, ou algo parecido)
 
-## Nota: Usei o UitOfWork no Repository porque entendi que facilitaria a 
+## Nota: Usei o UitOfWork no Repository porque entendi que facilitaria o desevolvimento
     - Ele garante que várias operações em repositoris diferentes sejam tratadas como uma única unidade de trabalho, com um único saveChanges() no final.
         - Ele me garatiu:
             - Consistências em Transações
@@ -93,7 +129,7 @@ Controle seus gastos residenciais em um só lugar
 
 
 
---Preparação para instalar e Rodar o React + TypeScript Page
+##Preparação para instalar e Rodar o React + TypeScript Page
 	1- Instalar o Node.js :
 		Baixe e instale o Node.js LTS.
 		- Depois confirme a instalação
