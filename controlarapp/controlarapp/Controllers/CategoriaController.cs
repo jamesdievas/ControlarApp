@@ -1,7 +1,9 @@
-﻿using controlarapp.Model;
+﻿using controlarapp.Data;
+using controlarapp.Model;
 using controlarapp.Services.Interface;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace controlarapp.Controllers
 {
@@ -10,7 +12,12 @@ namespace controlarapp.Controllers
     public class CategoriaController : ControllerBase
     {
         private readonly ICategoriaService _service;
-        public CategoriaController(ICategoriaService service) => _service = service;
+        //public CategoriaController(ICategoriaService service) => _service = service;
+
+        public CategoriaController(ICategoriaService service)
+        {
+            _service = service;
+        }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Categoria>>> Get() =>

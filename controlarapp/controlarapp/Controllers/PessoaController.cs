@@ -11,7 +11,11 @@ namespace controlarapp.Controllers
     public class PessoaController : ControllerBase
     {
         private readonly IPessoaService _service;
-        public PessoaController(IPessoaService service) => _service = service;
+       //public PessoaController(IPessoaService service) => _service = service;
+        public PessoaController(IPessoaService service)
+        {
+            _service = service;
+        }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Pessoa>>> Get() =>

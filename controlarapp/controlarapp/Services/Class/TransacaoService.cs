@@ -7,17 +7,28 @@ namespace controlarapp.Services.Class
     public class TransacaoService : ITransacaoService
     {
         private readonly UnitOfWork _uow;
-        public TransacaoService(UnitOfWork uow) => _uow = uow;
+        public TransacaoService(UnitOfWork uow)
+        { 
+            _uow = uow;
+        } 
 
-        public async Task<IEnumerable<Transacao>> ListarTransacoes() => await _uow.Transacoes.GetAllAsync();
+        public async Task<IEnumerable<Transacao>> ListarTransacoes()
+        {
+           return await _uow.Transacoes.GetAllAsync();
+        }
 
-        public async Task<Transacao?> ObterTransacao(int id) => await _uow.Transacoes.GetByIdAsync(id);
+        public async Task<Transacao?> ObterTransacao(int id)
+        {
+            return await _uow.Transacoes.GetByIdAsync(id);
+
+        }
 
         public async Task<string?> CriarTransacao(Transacao transacao)
         {
             var pessoa = await _uow.Pessoas.GetByIdAsync(transacao.PessoaId);
             var categoria = await _uow.Categorias.GetByIdAsync(transacao.CategoriaId);
 
+            //Essas validações do lado do Servidor de API aparecem na página tambem.
             if (pessoa == null || categoria == null) return "Pessoa ou Categoria inválida.";
             if (transacao.Valor <= 0) return "Valor deve ser positivo.";
             if (pessoa.Idade < 18 && transacao.Tipo == "receita") return "Menores de idade só podem despesas.";

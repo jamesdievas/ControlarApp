@@ -8,6 +8,8 @@ namespace controlarapp.Persistence.Repository.Class
     public class PessoaRepository : IPessoaRepository
     {
         private readonly AppDbContext _context;
+
+        //algumas funcoes e metodos construtores estao declarados(as)/implementadas(os) de formas diferentes para mostrar um pouco das minhas habilidades
         public PessoaRepository(AppDbContext context) => _context = context;
 
         public async Task<IEnumerable<Pessoa>> GetAllAsync() =>

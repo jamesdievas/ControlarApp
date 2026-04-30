@@ -11,7 +11,13 @@ namespace controlarapp.Controllers
     public class RelatorioController : ControllerBase
     {
         private readonly AppDbContext _context;
-        public RelatorioController(AppDbContext context) => _context = context;
+        //public RelatorioController(AppDbContext context) => _context = context;
+        public RelatorioController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
 
         [HttpGet("totais-pessoas")]
         public async Task<ActionResult> TotaisPorPessoa()

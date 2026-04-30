@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import api from "../api/api";
 
 interface Pessoa {
@@ -7,8 +7,17 @@ interface Pessoa {
 }
 
 interface Categoria {
-    id: number;
-    descricao: string;
+  id: number;
+  descricao: string;
+}
+
+interface Transacao {
+  id: number;
+  descricao: string;
+  valor: number;
+  tipo: string;
+  pessoaId: number;
+  categoriaId: number;
 }
 
 export default function TransacaoForm() {
@@ -19,98 +28,148 @@ export default function TransacaoForm() {
   const [categoriaId, setCategoriaId] = useState<number>(0);
 
   const [pessoas, setPessoas] = useState<Pessoa[]>([]);
-  const [categorias, setCategorias]= useState<Categoria[]>([]);
+  const [categorias, setCategorias] = useState<Categoria[]>([]);
+  const [transacoes, setTransacoes] = useState<Transacao[]>([]);
+  const [editandoId, setEditandoId] = useState<number | null>(null);
+
+  // Carrega dados
+  const carregarDados = async () => {
+    const [resPessoas, resCategorias, resTransacoes] = await Promise.all([
+      api.get("api/pessoa"),
+      api.get("api/categoria"),
+      api.get("api/transacao"),
+    ]);
+
+    setPessoas(resPessoas.data);
+    setCategorias(resCategorias.data);
+    setTransacoes(resTransacoes.data);
+  };
 
   useEffect(() => {
-    const fetchPessoas = async () => {
-      const res = await api.get("api/pessoa");
-      //console.log(res.data); usei o console como teste para ver o conteudo de res.data
-      setPessoas(res.data);
-    };
-    const fetchCategorias = async () =>{
-        const res = await api.get("api/categoria");
-        setCategorias(res.data);
-    }
-    fetchPessoas();
-    fetchCategorias();
+    carregarDados();
   }, []);
 
+  // Criar ou atualizar
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    try{
-        const res = await api.post("api/transacao", {
+
+    if (editandoId) {
+        await api.put(`api/transacao/${editandoId}`, {
+        id: editandoId,
+        descricao,
+        valor,
+        tipo,
+        pessoaId,
+        categoriaId,
+        });
+
+      setEditandoId(null);
+    } else {
+        await api.post("api/transacao", {
             descricao,
             valor,
             tipo,
             pessoaId,
-            categoriaId
+            categoriaId,
         });
-        if (res.status === 200) {
-        alert("Transação cadastrada!");
-        setDescricao("");  //aqui eu aproveito para reuniciar todas as variaveis do meu objeto.
-        setValor(0);
-        setTipo("Despesa");
-        setPessoaId(0);
-        setCategoriaId(0);
-        }
-
-    }catch(error: any){
-        alert("Erro ao cadastrar a transaçao: "+ error.response?.data)
     }
 
+    setDescricao("");
+    setValor(0);
+    setTipo("despesa");
+    setPessoaId(0);
+    setCategoriaId(0);
+
+    carregarDados();
   };
 
+  // Lookup
+  const getPessoaNome = (id: number) =>
+    pessoas.find((p) => p.id === id)?.nome || "—";
+
+  const getCategoriaDescricao = (id: number) =>
+    categorias.find((c) => c.id === id)?.descricao || "—";
+
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        placeholder="Descrição"
-        value={descricao}
-        onChange={(e) => setDescricao(e.target.value)}
-      />
-      <input
-        type="number"
-        placeholder="Valor"
-        value={valor}
-        onChange={(e) => setValor(Number(e.target.value))}
-      />
-      <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
-        <option value="despesa">Despesa</option>
-        <option value="receita">Receita</option>
-      </select>
+    <div>
+      <h2>{editandoId ? "Editar Transação" : "Cadastrar Transação"}</h2>
 
-      {/* Select de pessoas pelo nome */}
-      <select
-        value={pessoaId}
-        onChange={(e) => setPessoaId(Number(e.target.value))}
-      >
-        <option value={0}>Selecione uma pessoa</option>
-        {pessoas.map((p) => (
-          <option key={p.id} value={p.id}>
-            {p.nome}
-          </option>
-        ))}
-      </select>
+      <form onSubmit={handleSubmit}>
+        <input
+          placeholder="Descrição"
+          value={descricao}
+          onChange={(e) => setDescricao(e.target.value)}
+          required
+        />
 
-    {/* seleciona a Categoria pela descrição */}
-    <select 
-        value={categoriaId}
-        onChange={(e) => setCategoriaId(Number(e.target.value))}
-    >
-        <option value={0}>Selecione uma Categoria</option>
-        {categorias.map((c) => (
-            <option key={c.id}  value={c.id}>
-                {c.descricao}
-            </option>
+        <input
+          type="number"
+          placeholder="Valor"
+          value={valor}
+          onChange={(e) => setValor(Number(e.target.value))}
+          required
+        />
 
-        ))}
-    </select>
-      {/* <input
-        type="number"
-        placeholder="CategoriaId"
-        value={categoriaId}
-        onChange={(e) => setCategoriaId(Number(e.target.value))}
-      /> */}
-      <button type="submit">Cadastrar Transação</button>
-    </form>
+        <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
+          <option value="despesa">Despesa</option>
+          <option value="receita">Receita</option>
+        </select>
+
+        <select value={pessoaId} onChange={(e) => setPessoaId(Number(e.target.value))}>
+          <option value={0}>Selecione uma pessoa</option>
+          {pessoas.map((p) => (
+            <option key={p.id} value={p.id}>{p.nome}</option>
+          ))}
+        </select>
+
+        <select value={categoriaId} onChange={(e) => setCategoriaId(Number(e.target.value))}>
+          <option value={0}>Selecione uma categoria</option>
+          {categorias.map((c) => (
+            <option key={c.id} value={c.id}>{c.descricao}</option>
+          ))}
+        </select>
+
+        <button type="submit">
+          {editandoId ? "Atualizar" : "Cadastrar"}
+        </button>
+
+        {editandoId && (
+          <button type="button" onClick={() => setEditandoId(null)}>
+            Cancelar
+          </button>
+        )}
+      </form>
+
+      <hr />
+
+      <h2>Lista de Transações Cadastradas</h2>
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <table border={1} cellPadding={8}>
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th>Tipo</th>
+            <th>Pessoa</th>
+            <th>Categoria</th>
+          </tr>
+        </thead>
+        <tbody>
+          {transacoes.map((t) => (
+            <tr key={t.id}>
+              <td>{t.descricao}</td>
+              <td>{t.valor}</td>
+              <td>{t.tipo}</td>
+              <td>{getPessoaNome(t.pessoaId)}</td>
+              <td>{getCategoriaDescricao(t.categoriaId)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      </div>
+
+      
+    </div>
   );
 }

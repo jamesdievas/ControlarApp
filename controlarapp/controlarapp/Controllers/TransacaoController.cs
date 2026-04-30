@@ -10,7 +10,11 @@ namespace controlarapp.Controllers
     public class TransacaoController : ControllerBase
     {
         private readonly ITransacaoService _service;
-        public TransacaoController(ITransacaoService service) => _service = service;
+       // public TransacaoController(ITransacaoService service) => _service = service;
+        public TransacaoController(ITransacaoService service)
+        {
+            _service = service;
+        }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Transacao>>> Get() =>
