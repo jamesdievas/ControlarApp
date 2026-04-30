@@ -130,7 +130,7 @@ Controle seus gastos residenciais em um só lugar
 
 
 
-##Preparação para instalar e Rodar o React + TypeScript Page
+## Preparação para instalar e Rodar o React + TypeScript Page
 	1- Instalar o Node.js :
 		Baixe e instale o Node.js LTS.
 		- Depois confirme a instalação
