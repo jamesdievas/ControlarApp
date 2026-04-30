@@ -76,56 +76,57 @@ Controle seus gastos residenciais em um só lugar
 	    Ao final da listagem anterior, deverá exibir o total geral de todas as categorias incluindo o total de receitas, total de despesas e o saldo líquido. 
 
 ## Comentarios sobre a estrutura que usei.
+	- 
+## Passos para Desevolver a API
+	-Abrir o Visual Studio 22
+		- New Project
+			- Escolha:ASP.NET Core Web API
+				- Next
+					-Escolha a configuração
+						-Project name:controlarApp
+						- Location: Escolha o local do PC / Repositório onde deseja salvar o projeto
+						- Authentication: None
+						- Configure for HTTPS: marcado
+						- Use controllers: marcado
+						- agora é só finalizar e começar a brincar
+					- Recomendo instalar de primeira os pacotes necessários
+						- Tools → NuGet Package Manager → Package Manager Console
+							- Install-Package Microsoft.EntityFrameworkCore
+							- Install-Package Microsoft.EntityFrameworkCore.Sqlite ( usei porque no meu caso era a melhor solução uma vez que não poderia usar o SQL Server ou outra solucao local)
+							- Install-Package Microsoft.EntityFrameworkCore.Tools
+					- Configurar o AppDbContext.cs
+					- Configurar o Program.cs
+						- precisei configurar o banco dessa forma.
+							// SQLite
+							builder.Services.AddDbContext<AppDbContext>(options =>
+								options.UseSqlite("Data Source=cadastro.db"));
 
--Abrir o Visual Studio 22
-	- New Project
-		- Escolha:ASP.NET Core Web API
-			- Next
-				-Escolha a configuração
-					-Project name:controlarApp
-					- Location: Escolha o local do PC / Repositório onde deseja salvar o projeto
-					- Authentication: None
-					- Configure for HTTPS: marcado
-					- Use controllers: marcado
-					- agora é só finalizar e começar a brincar
-				- Recomendo instalar de primeira os pacotes necessários
-					- Tools → NuGet Package Manager → Package Manager Console
-						- Install-Package Microsoft.EntityFrameworkCore
-						- Install-Package Microsoft.EntityFrameworkCore.Sqlite ( usei porque no meu caso era a melhor solução uma vez que não poderia usar o SQL Server ou outra solucao local)
-						- Install-Package Microsoft.EntityFrameworkCore.Tools
-				- Configurar o AppDbContext.cs
-				- Configurar o Program.cs
-					- precisei configurar o banco dessa forma.
-						// SQLite
-						builder.Services.AddDbContext<AppDbContext>(options =>
-							options.UseSqlite("Data Source=cadastro.db"));
+							// SQL Server (comentado como exemplo)
+							builder.Services.AddDbContext<AppDbContext>(options =>
+								options.UseSqlServer("Server=localhost;Database=CadastroDB;Trusted_Connection=True;TrustServerCertificate=True"));
+								
+							- Usei SQLite no exemplo apenas para simplificar a configuração: ele cria um arquivo local (cadastro.db) sem precisar instalar ou configurar servidor de banco de dados. Isso facilita para quem está começando ou quer testar rapidamente a API.
 
-						// SQL Server (comentado como exemplo)
-						builder.Services.AddDbContext<AppDbContext>(options =>
-							options.UseSqlServer("Server=localhost;Database=CadastroDB;Trusted_Connection=True;TrustServerCertificate=True"));
-							
-						- Usei SQLite no exemplo apenas para simplificar a configuração: ele cria um arquivo local (cadastro.db) sem precisar instalar ou configurar servidor de banco de dados. Isso facilita para quem está começando ou quer testar rapidamente a API.
+							- Mas se você quiser usar SQL Server (que é mais comum em ambientes corporativos), basta trocar a configuração do banco no Program.cs e instalar o pacote certo.
+		
+								
+					- Criar o banco ( Cadastro.db)
+						- Add-Migration InitialCreate
+						-Update-Database
+					- Ligar a API ao React +TypeScript
+				
+	//algumas funcoes e metodos construtores estao declarados(as)/implementadas(os) de formas diferentes para mostrar um pouco das minhas habilid
+		
+		++### Pensar em uma forma de lançar a parte do front junto com o inicio da API ( no controller, ou algo parecido)
 
-						- Mas se você quiser usar SQL Server (que é mais comum em ambientes corporativos), basta trocar a configuração do banco no Program.cs e instalar o pacote certo.
-	
-							
-				- Criar o banco ( Cadastro.db)
-					- Add-Migration InitialCreate
-					-Update-Database
-				- Ligar a API ao React +TypeScript
-			
-//algumas funcoes e metodos construtores estao declarados(as)/implementadas(os) de formas diferentes para mostrar um pouco das minhas habilid
-	
-	++### Pensar em uma forma de lançar a parte do front junto com o inicio da API ( no controller, ou algo parecido)
-
-## Nota: Usei o UitOfWork no Repository porque entendi que facilitaria o desevolvimento
-    - Ele garante que várias operações em repositoris diferentes sejam tratadas como uma única unidade de trabalho, com um único saveChanges() no final.
-        - Ele me garatiu:
-            - Consistências em Transações
-            - Separação clara entre os repositórios
-                - Sem o uso do UnitOfWork o Service vira uma confus~~ao generalizada, com vários savaChanges().
-            - Facilita os testes do lado de Servidor.
-            - Me permite escalar o sistema depois com facilidade.
+	## Nota: Usei o UitOfWork no Repository porque entendi que facilitaria o desevolvimento
+		- Ele garante que várias operações em repositoris diferentes sejam tratadas como uma única unidade de trabalho, com um único saveChanges() no final.
+			- Ele me garatiu:
+				- Consistências em Transações
+				- Separação clara entre os repositórios
+					- Sem o uso do UnitOfWork o Service vira uma confus~~ao generalizada, com vários savaChanges().
+				- Facilita os testes do lado de Servidor.
+				- Me permite escalar o sistema depois com facilidade.
 
 
 
